@@ -9,7 +9,7 @@ SKILL.md の「Re-review」「Thread Follow-up」から移した手順。
 3. 各 thread の `isResolved` / `isOutdated` 状態と、現 head での対応状況を確認する。
 4. `impact-review.md`に従い、未解決thread、対応差分が変えた前提と重大な回帰、前回の残存リスクのうち当該PRの前提に関係する重大な未確認経路を確認し、確認記録を更新する。
 5. CI の変化を確認する。
-6. 次の投稿経路表に従って各 thread を処理する。
+6. 次の表で各 thread の投稿先を選ぶ。元 thread のない回帰は新規 inline 候補とする。投稿前に手順 7〜8 を適用する。
 
 | 元 thread の状態 | 現 head での状態 | 投稿方法 |
 | --- | --- | --- |
@@ -22,14 +22,16 @@ SKILL.md の「Re-review」「Thread Follow-up」から移した手順。
 
 実装者が返信で理由（Won't fix、仕様上の意図、別 Issue での対応方針など）を明示して thread を resolve している場合は、コード上の条件が残っていても `not resolved` と判定せず `declined-by-implementer` とする。同一論点の新規 thread を再作成してはならない（再掲ループ・デッドロックを防ぐため）。残存リスクは完了サマリー（`residual risk` 欄）および Verdict の summary に記録し、マージ判断を行う人間に明示する。
 
-新規 inline comment には、以前の指摘の継続であることと、現 head に残る具体的な再現条件を記載する。元 thread への重複返信は行わない。
+既存指摘を継続する新規 inline comment には、元の指摘と現 head に残る具体的な再現条件を記載する。元 thread への重複返信は行わない。
 
-current diff 上に投稿可能な行がない場合は、無理に stale な位置へ投稿せず PR-level summary（「レビュー完了サマリー」節の 1 件）に blocking と残存条件を明示する。
+current diff 上に投稿可能な行がない場合は、無理に stale な位置へ投稿せず PR-level summary（「レビュー完了サマリー」節の 1 件）にまとめる。
 
 新規 inline を投稿する前に Snapshot Guard を再実行し、現 head SHA と投稿可能行を確認する。
 
-7. 初回レビューで出さなかった軽微な新規指摘を追加しない。
-8. 新しい blocking がある場合だけ新規 inline comment を検討する。
+7. `re-review` / `thread-follow-up` で新規 `blocking` を追加できるのは、投稿先を問わず次のいずれかに限る。
+   - 初回指摘が未解消で、修正漏れを含めて同じ問題を現 head でも再現できる。
+   - 初回レビュー後の追従コミットで明確な回帰が生じた。原因の差分と、その前後で同じ入力に対する挙動がどう変わったかを示す。
+8. 手順 7 を満たし、かつ通常の `blocking` 基準に該当する場合だけ新規 inline を検討する。初回から存在した別論点や波及先の見落としを回帰として扱わず、中軽微な改善を後出ししない。承認判断に関わる懸念は残存リスクに記録し、Verdict 基準に従う。
 
 ## Thread Follow-up
 
@@ -38,7 +40,4 @@ current diff 上に投稿可能な行がない場合は、無理に stale な位
 3. thread の root comment、全返信、対応差分だけを読む。question なら作成者の回答を根拠として再評価し、未回答の同じ質問を再投稿しない。
 4. `resolved in code` / `partially resolved` / `not resolved` / `needs clarification` / `declined-by-implementer` を判断する。
 5. 新しい独立論点を同じ thread に混ぜない。
-6. Re-review の投稿経路表と同じルールを適用する。
-   - thread が unresolved なら `{OWL}:reply_review_thread` で返信する。resolve は行わない。
-   - thread が resolved / outdated で問題が残るなら、current diff 上の関連行へ `{OWL}:post_inline_comment` で新規 thread を作る。元 thread への返信は行わない。
-   - current diff 上に投稿可能な行がない場合は PR-level summary にする。
+6. Re-review の手順 6〜8（投稿経路と新規指摘の条件）を適用する。

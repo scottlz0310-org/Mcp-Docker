@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `thread-owl-pr-reviewer` は初回の blocking 指摘に修正の波及先と同じ不具合のある箇所をまとめ、再レビュー・スレッド追跡での新規 blocking を初回指摘の未解消と追従コミットによる明確な回帰に限定するようにした（#462）。
+
 ## [3.0.0] - 2026-12-02
 
 ### Added
