@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-12
+
 ### Changed
 
 - `thread-owl-pr-reviewer` は初回の blocking 指摘に修正の波及先と同じ不具合のある箇所をまとめ、再レビュー・スレッド追跡での新規 blocking を初回指摘の未解消と追従コミットによる明確な回帰に限定するようにした（#462）。
@@ -1157,7 +1159,8 @@ v1.x からの移行:
 ### Fixed
 - Initial bug fixes
 
-[Unreleased]: https://github.com/scottlz0310/Mcp-Docker/compare/v3.0.0...HEAD
+[Unreleased]: https://github.com/scottlz0310/Mcp-Docker/compare/v3.1.0...HEAD
+[3.1.0]: https://github.com/scottlz0310/Mcp-Docker/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/scottlz0310/Mcp-Docker/compare/v2.46.0...v3.0.0
 [2.46.0]: https://github.com/scottlz0310/Mcp-Docker/compare/v2.45.0...v2.46.0
 [2.45.0]: https://github.com/scottlz0310/Mcp-Docker/compare/v2.44.0...v2.45.0
