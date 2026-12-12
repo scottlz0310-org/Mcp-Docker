@@ -245,7 +245,8 @@ var skillSizeBudgets = []struct {
 	// #391: 任意tool/参照入口/停止コード3件で入口+5行・819文字。詳細は参照へ置き、合計を実測へ更新。
 	// Owl #291: metadataと完全diffの取得を参照へ分離。入口を縮小し、合計のみ実測へ更新。
 	// #447: diff外の影響確認の手順・終了基準・記録を単一referenceへ追加。入口予算は維持し、合計を実測へ更新。
-	{skill: "thread-owl-pr-reviewer", maxLines: 369, maxRunes: 29854, maxTotalRunes: 62595},
+	// #462: 初回の修正波及調査と再レビューの判定条件を追加。入口予算は維持し、合計を実測へ更新。
+	{skill: "thread-owl-pr-reviewer", maxLines: 369, maxRunes: 29854, maxTotalRunes: 63085},
 }
 
 // skillMarkdownRunes は skill ディレクトリ配下の .md ファイルの合計文字数を返す。
