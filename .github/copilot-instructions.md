@@ -38,6 +38,7 @@ go test ./...                                 # Go テスト
 golangci-lint run ./...                       # Go 静的解析
 bash scripts/lint-shell.sh                    # シェルスクリプト lint (shellcheck)
 bats tests/shell/*.bats                       # BATS シェルテスト (tests/shell/)
+git ls-files -z '*.yml' '*.yaml' | xargs -0 yamllint   # YAML lint（uv tool install yamllint）
 ```
 
 ## Conventions

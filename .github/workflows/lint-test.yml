@@ -15,24 +15,36 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      
+
       - name: shellcheckインストール
         run: sudo apt-get update && sudo apt-get install -y shellcheck
-      
+
       - name: シェルスクリプトLint実行
         run: bash scripts/lint-shell.sh
+
+  lint-yaml:
+    name: YAML の Lint（yamllint）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: yamllintインストール
+        run: sudo apt-get update && sudo apt-get install -y yamllint
+
+      - name: yamllint実行
+        run: git ls-files -z '*.yml' '*.yaml' | xargs -0 bash scripts/pre-commit-yamllint.sh
 
   test-shell:
     name: シェルスクリプトテスト
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      
+
       - name: Batsインストール
         run: |
           sudo apt-get update
           sudo apt-get install -y bats
-      
+
       - name: シェルスクリプトテスト実行
         run: bats tests/shell/*.bats
 

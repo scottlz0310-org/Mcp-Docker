@@ -529,6 +529,15 @@ Mcp-Docker/
 │   └── shell/                  # BATS シェルテスト
 ```
 
+## 開発環境
+
+commit 時の検査（`lefthook install` で有効化）には、次が必要です。
+
+- [lefthook](https://lefthook.dev/)
+- Docker: ワークフローと JSON / YAML の検査（[共有 lint](https://github.com/scottlz0310/.github/blob/main/lint/README.md)）
+- yamllint: `uv tool install yamllint` で入れます。無いと YAML を含む commit は失敗します。
+- shellcheck: 無いとシェルスクリプトの検査を飛ばします。
+
 ## セキュリティ
 
 - 資格情報（Client Secret・App ID など）はコンテナ外の環境変数で管理することを推奨します（例: Bitwarden と dsx-env）。環境変数を使わない場合に限り、`.env` に書いても動きます（環境変数が優先されます。両方に書くと、環境変数が入っていない実行で `.env` の旧い値が使われるので、避けてください）
