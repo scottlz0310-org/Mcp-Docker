@@ -21,6 +21,12 @@ setup() {
     bash -n "${SCRIPTS_DIR}/pre-commit-yamllint.sh"
 }
 
+@test "pre-commit-yamllint.sh: yamllint が無ければ失敗する" {
+    run env PATH="${BATS_TEST_TMPDIR}" "$(command -v bash)" "${SCRIPTS_DIR}/pre-commit-yamllint.sh" dummy.yml
+    [ "$status" -eq 1 ]
+    [[ "$output" == *"uv tool install yamllint"* ]]
+}
+
 # --- check-skill-revision.sh ---
 
 setup_skill_repo() {

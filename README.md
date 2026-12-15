@@ -529,6 +529,18 @@ Mcp-Docker/
 │   └── shell/                  # BATS シェルテスト
 ```
 
+## 開発環境
+
+commit 時と push 時の検査（`lefthook install` で有効化）とテストには、次が必要です。
+
+- Go（版は `go.mod`）
+- [lefthook](https://lefthook.dev/)
+- Docker: ワークフローと JSON / YAML の検査（[共有 lint](https://github.com/scottlz0310/.github/blob/main/lint/README.md)）
+- yamllint: `uv tool install yamllint` で入れます。無いと YAML を含む commit は失敗します。
+- [golangci-lint](https://golangci-lint.run/docs/welcome/install/local/): push 時の検査です。版は CI（`.github/workflows/lint-test.yml`）に合わせます。
+- shellcheck: 無いとシェルスクリプトの検査を飛ばします。
+- bats: シェルスクリプトのテスト（`bats tests/shell/*.bats`）です。無い場合は CI で確認します。
+
 ## セキュリティ
 
 - 資格情報（Client Secret・App ID など）はコンテナ外の環境変数で管理することを推奨します（例: Bitwarden と dsx-env）。環境変数を使わない場合に限り、`.env` に書いても動きます（環境変数が優先されます。両方に書くと、環境変数が入っていない実行で `.env` の旧い値が使われるので、避けてください）

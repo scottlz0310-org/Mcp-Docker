@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- commit 時と CI で、`scottlz0310/.github` の共有 lint（`workflow-lint` / `data-lint`）を実行するようにした。commit には Docker の起動が必要。
+- CI で `yamllint` を実行するようにした（2025-10 の整理で CI から外れていた）。
+
+### Changed
+
+- commit 時の `yamllint` の検査は、`yamllint` が無いと警告して成功していたのを、失敗するように変更した。`uv tool install yamllint` で入れる。
+
+### Removed
+
+- ワークフローの検査で直接使っていた `reviewdog/action-actionlint` を削除した（共有 lint の `workflow-lint` に置き換えた）。
+
 ## [3.1.0] - 2026-12-12
 
 ### Changed
