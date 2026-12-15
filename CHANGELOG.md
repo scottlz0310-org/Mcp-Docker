@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - commit 時と CI で、`scottlz0310/.github` の共有 lint（`workflow-lint` / `data-lint`）を実行するようにした。commit には Docker の起動が必要。
 - CI で `yamllint` を実行するようにした（2025-10 の整理で CI から外れていた）。
 - 開発に使うツールと版を `mise.toml` にまとめた。`mise install` で一括して入れる。
+- `golangci-lint` で `gofmt` の整形を検査するようにした（これまで CI は整形の崩れを検出しなかった）。
 
 ### Changed
 
