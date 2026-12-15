@@ -11,10 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - commit 時と CI で、`scottlz0310/.github` の共有 lint（`workflow-lint` / `data-lint`）を実行するようにした。commit には Docker の起動が必要。
 - CI で `yamllint` を実行するようにした（2025-10 の整理で CI から外れていた）。
+- 開発に使うツールと版を `mise.toml` にまとめた。`mise install` で一括して入れる。
 
 ### Changed
 
-- commit 時の `yamllint` の検査は、`yamllint` が無いと警告して成功していたのを、失敗するように変更した。`uv tool install yamllint` で入れる。
+- commit 時の `yamllint` の検査は、`yamllint` が無いと警告して成功していたのを、失敗するように変更した。`mise install` で入れる。
+- CI の `shellcheck` / `bats` / `yamllint` / `golangci-lint` を、`apt-get` と専用の action から `mise.toml` の版に切り替えた。
 
 ### Removed
 

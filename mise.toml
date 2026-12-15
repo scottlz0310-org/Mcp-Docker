@@ -1,0 +1,15 @@
+# 開発と CI で使うツールと版。`mise install` で一括して入れる。
+# Go の版はここに書かず、go.mod から読む。
+
+[settings]
+idiomatic_version_file_enable_tools = ["go"]
+
+[tools]
+# bats は Windows に対応していない。
+bats = { version = "1.14.0", os = ["linux", "macos"] }
+golangci-lint = "2.16.0"
+lefthook = "2.3.2"
+shellcheck = "0.12.0"
+# yamllint（Python 製）のインストールに使う。
+uv = "0.13.15"
+yamllint = "1.38.0"

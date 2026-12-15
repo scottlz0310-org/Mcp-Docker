@@ -531,15 +531,27 @@ Mcp-Docker/
 
 ## 開発環境
 
-commit 時と push 時の検査（`lefthook install` で有効化）とテストには、次が必要です。
+開発に使うツールと版は `mise.toml` にまとめています。CI も同じファイルからツールを入れます。
 
-- Go（版は `go.mod`）
-- [lefthook](https://lefthook.dev/)
-- Docker: ワークフローと JSON / YAML の検査（[共有 lint](https://github.com/scottlz0310/.github/blob/main/lint/README.md)）
-- yamllint: `uv tool install yamllint` で入れます。無いと YAML を含む commit は失敗します。
-- [golangci-lint](https://golangci-lint.run/docs/welcome/install/local/): push 時の検査です。版は CI（`.github/workflows/lint-test.yml`）に合わせます。
-- shellcheck: 無いとシェルスクリプトの検査を飛ばします。
-- bats: シェルスクリプトのテスト（`bats tests/shell/*.bats`）です。無い場合は CI で確認します。
+1. [mise](https://mise.jdx.dev/getting-started.html) と Docker を入れます。
+2. シェルで mise を有効にします。PowerShell では、プロファイル（`$PROFILE`）に次の行を足します。
+
+   ```powershell
+   (&mise activate pwsh) | Out-String | Invoke-Expression
+   ```
+
+3. リポジトリでツールを入れ、Git の hook を有効にします。
+
+   ```bash
+   mise trust
+   mise install
+   lefthook install
+   ```
+
+- Go の版は `go.mod` から読みます。
+- Docker はワークフローと JSON / YAML の検査（[共有 lint](https://github.com/scottlz0310/.github/blob/main/lint/README.md)）で使います。
+- bats は Windows に対応していません。シェルスクリプトのテストは CI で確認します。
+- yamllint が無いと YAML を含む commit は失敗します。shellcheck が無いとシェルスクリプトの検査を飛ばします。
 
 ## セキュリティ
 

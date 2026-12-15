@@ -16,7 +16,7 @@ if ! command -v shellcheck >/dev/null 2>&1; then
         exit 1
     fi
     echo "⚠️  shellcheck がインストールされていません（スキップ）"
-    echo "   インストール: brew install shellcheck"
+    echo "   インストール: mise install"
     exit 0
 fi
 
