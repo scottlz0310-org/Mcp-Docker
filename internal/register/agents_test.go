@@ -18,7 +18,6 @@ func (r *fakeRunner) Run(_ context.Context, name string, args ...string) (string
 	return r.output, nil
 }
 
-
 func TestParseListEntries(t *testing.T) {
 	cases := []struct {
 		name   string
