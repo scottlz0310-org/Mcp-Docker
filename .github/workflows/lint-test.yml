@@ -16,8 +16,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: shellcheckインストール
-        run: sudo apt-get update && sudo apt-get install -y shellcheck
+      - name: ツールのインストール（mise.toml）
+        uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
+        with:
+          version: 2026.12.8
+          install_args: shellcheck
 
       - name: シェルスクリプトLint実行
         run: bash scripts/lint-shell.sh
@@ -28,8 +31,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: yamllintインストール
-        run: sudo apt-get update && sudo apt-get install -y yamllint
+      - name: ツールのインストール（mise.toml）
+        uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
+        with:
+          version: 2026.12.8
+          install_args: uv yamllint
 
       - name: yamllint実行
         run: git ls-files -z '*.yml' '*.yaml' | xargs -0 bash scripts/pre-commit-yamllint.sh
@@ -40,10 +46,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Batsインストール
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y bats
+      - name: ツールのインストール（mise.toml）
+        uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
+        with:
+          version: 2026.12.8
+          install_args: bats
 
       - name: シェルスクリプトテスト実行
         run: bats tests/shell/*.bats
@@ -85,10 +92,14 @@ jobs:
           go-version-file: go.mod
           cache: true
 
-      - name: golangci-lint
-        uses: golangci/golangci-lint-action@v9
+      - name: ツールのインストール（mise.toml）
+        uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
         with:
-          version: v2.16.0
+          version: 2026.12.8
+          install_args: golangci-lint
+
+      - name: golangci-lint
+        run: golangci-lint run ./...
 
       # 外部のスクリプトを、検証せずに実行しない（curl | bash は、壊れた応答や、意図しない内容もそのまま実行する）。
       # 取得（再試行つき）、検証（シェルスクリプトであること）、実行の順に行う。

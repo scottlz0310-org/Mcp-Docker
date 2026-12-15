@@ -33,12 +33,13 @@ mcp-docker conformance --all                  # 実routeのMCP 2026-07-28契約�
 mcp-docker register --agent all --dry-run
 
 # Development & testing
+mise install                                  # 開発ツールを mise.toml の版で入れる
 go build ./cmd/mcp-docker                     # Go CLI ビルド
 go test ./...                                 # Go テスト
 golangci-lint run ./...                       # Go 静的解析
 bash scripts/lint-shell.sh                    # シェルスクリプト lint (shellcheck)
 bats tests/shell/*.bats                       # BATS シェルテスト (tests/shell/)
-git ls-files -z '*.yml' '*.yaml' | xargs -0 yamllint   # YAML lint（uv tool install yamllint）
+git ls-files -z '*.yml' '*.yaml' | xargs -0 yamllint   # YAML lint
 ```
 
 ## Conventions

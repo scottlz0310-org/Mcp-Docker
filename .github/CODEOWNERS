@@ -21,4 +21,5 @@ CHANGELOG.md @scottlz0310
 .env.template @scottlz0310
 .gitignore @scottlz0310
 .yamllint.yml @scottlz0310
+mise.toml @scottlz0310
 codecov.yml @scottlz0310
