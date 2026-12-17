@@ -8,7 +8,7 @@ idiomatic_version_file_enable_tools = ["go"]
 # bats は Windows に対応していない。
 bats = { version = "1.14.0", os = ["linux", "macos"] }
 golangci-lint = "2.16.0"
-lefthook = "2.3.2"
+lefthook = "2.3.3"
 shellcheck = "0.12.0"
 # yamllint（Python 製）のインストールに使う。
 uv = "0.13.15"
