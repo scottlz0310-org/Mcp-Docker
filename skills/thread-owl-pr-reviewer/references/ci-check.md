@@ -112,6 +112,8 @@ optional check の結果は別途記録する。`CI: unknown` のまま Verdict 
 
 `CI: failure` の場合、現在の client に workflow run / job / log の read capability があれば、その capability で失敗 job のログを取得する。client にその capability がなければ `gh run view <run-id> --log-failed` を read-only のフォールバックとして使う。どちらも同じ SHA を確認する。失敗ログ取得の可否は client 依存であり、いずれの経路も利用できない場合は `CI: unknown` として記録し、Verdict / APPROVE を投稿せず停止する。
 
+失敗が `codecov/patch` または未カバー行の集中である場合、対策の指摘は `references/coverage-boundary.md` に従う（除外・しきい値緩和・数合わせのテスト追加を第一選択にしない）。
+
 ## 7. HEAD 移動時の再確認
 
 検証結果の採用または APPROVE 投稿の直前に、`{OWL}:get_pr` を再度 read して PR HEAD が `reviewedHeadSha` のままであることを確認する。HEAD が動いた場合は、以前の check runs 結果を破棄し、新しい current head を固定して同じ経路で「2. 読み取り」から再実行する。再取得または SHA 照合ができない場合は `CI: unknown` とし、Verdict / APPROVE を停止する。
