@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.2.0] - 2026-12-17
+
 ### Added
 
 - commit 時と CI で、`scottlz0310/.github` の共有 lint（`workflow-lint` / `data-lint`）を実行するようにした。commit には Docker の起動が必要。
@@ -1176,7 +1178,8 @@ v1.x からの移行:
 ### Fixed
 - Initial bug fixes
 
-[Unreleased]: https://github.com/scottlz0310/Mcp-Docker/compare/v3.1.0...HEAD
+[Unreleased]: https://github.com/scottlz0310/Mcp-Docker/compare/v3.2.0...HEAD
+[3.2.0]: https://github.com/scottlz0310/Mcp-Docker/compare/v3.1.0...v3.2.0
 [3.1.0]: https://github.com/scottlz0310/Mcp-Docker/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/scottlz0310/Mcp-Docker/compare/v2.46.0...v3.0.0
 [2.46.0]: https://github.com/scottlz0310/Mcp-Docker/compare/v2.45.0...v2.46.0
