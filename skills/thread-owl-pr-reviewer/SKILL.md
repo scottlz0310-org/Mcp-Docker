@@ -45,6 +45,7 @@ Thread Owl を reviewer-side の GitHub App として使い、PR を独立レビ
 | ローカル検証をするとき（非 Git の作業場所を含む） | `references/local-verification.md` | `local verification: not performed`（承認しない） |
 | 初回・再レビューの実装確認（O-05） | `references/impact-review.md` | `INDEPENDENT_REVIEW_INCOMPLETE`（承認しない） |
 | CI を判定するとき（O-06、O-15、Snapshot Guard の手順 4） | `references/ci-check.md` | `CI: unknown`（Verdict / APPROVE を投稿しない） |
+| `codecov/patch` 失敗・未カバー行の集中の指摘 | `references/coverage-boundary.md` | 対策を提案せず事実だけ報告 |
 | `verdict: approve` の Verdict を投稿するとき（O-12） | `references/verdict.md` | `VERDICT_FORMAT_INVALID` |
 | Filter・re-review・thread-follow-up・summary-only・Verdict読戻し | `references/comment-reader.md` | `REFERENCE_UNREADABLE` |
 | `re-review` / `thread-follow-up` | `references/re-review.md` | `REFERENCE_UNREADABLE`（inline も thread 返信も行わない） |

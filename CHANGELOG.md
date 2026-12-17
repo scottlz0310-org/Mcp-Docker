@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CI で `yamllint` を実行するようにした（2025-10 の整理で CI から外れていた）。
 - 開発に使うツールと版を `mise.toml` にまとめた。`mise install` で一括して入れる。
 - `golangci-lint` で `gofmt` の整形を検査するようにした（これまで CI は整形の崩れを検出しなかった）。
+- `thread-owl-pr-reviewer` に、`codecov/patch` 失敗や未カバー行の集中を「純粋ロジックの配線層への漏れ（境界違反）」として検査するルール（`references/coverage-boundary.md`）を追加した。除外設定・しきい値緩和・重いモックによる数合わせを第一選択にせず、ドメイン層・プレゼンター層への抽出を優先する。
 
 ### Changed
 
