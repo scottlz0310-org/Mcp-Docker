@@ -246,8 +246,8 @@ var skillSizeBudgets = []struct {
 	// Owl #291: metadataと完全diffの取得を参照へ分離。入口を縮小し、合計のみ実測へ更新。
 	// #447: diff外の影響確認の手順・終了基準・記録を単一referenceへ追加。入口予算は維持し、合計を実測へ更新。
 	// #462: 初回の修正波及調査と再レビューの判定条件を追加。入口予算は維持し、合計を実測へ更新。
-	// #470: codecov/patch 失敗・未カバー行集中の境界チェックを coverage-boundary.md へ追加。入口は索引 1 行（+1 行・+32 文字）、合計は新 reference と ci-check.md の案内で +1,285 文字（実測へ更新）。
-	{skill: "thread-owl-pr-reviewer", maxLines: 369, maxRunes: 29886, maxTotalRunes: 64370},
+	// #470: codecov/patch 失敗・未カバー行集中の境界チェックを coverage-boundary.md へ追加。入口は索引 1 行（+1 行・+32 文字）、合計は新 reference と ci-check.md の案内で +1,285 文字（実測へ更新）。運用モード（ゲート/情報提供）の扱いを reference へ追記し、合計 +241 文字。
+	{skill: "thread-owl-pr-reviewer", maxLines: 369, maxRunes: 29886, maxTotalRunes: 64611},
 }
 
 // skillMarkdownRunes は skill ディレクトリ配下の .md ファイルの合計文字数を返す。
